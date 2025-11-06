@@ -1,0 +1,61 @@
+size = 3
+client_list = [None] * size
+
+def add_client():
+    client_id = int(input("Enter client id : "))
+    name = input("Enter name : ")
+    phone = input("Enter phone no. : ")
+    client_details = [client_id, name, phone]
+    
+    # inserting records using quadratic probing in case of collision
+    index = client_id % size
+    for i in range(size):
+        new_index = (index + i*i) % size
+        if client_list[new_index] == None:
+            client_list[new_index] = client_details
+            print("adding data :", new_index, client_details)
+            break
+    else:
+        print("Hash table is full")
+    
+
+def search_client():
+    client_id = int(input("Enter client id : "))
+    index = client_id % size
+    for i in range(size):
+        new_index = (index + i*i) % size
+        if client_list[new_index] != None:
+            if client_list[new_index][0] == client_id:
+                print("Client is found at index", new_index, ":", client_list[new_index])
+                break
+        else:
+            break
+    else:
+        print("Client not found")
+                
+
+def delete_client():
+    client_id = int(input("Enter client id : "))
+    index = client_id % size
+    for i in range(size):
+        new_index = (index + i*i) % size
+        if client_list[new_index] != None:
+            if client_list[new_index][0] == client_id:
+                client_list[new_index] = None
+                print("Client deleted")
+                break
+        else:
+            break
+    else:
+        print("Client not found")
+
+
+print("add client : ")
+add_client()
+add_client()
+add_client()
+print("search client : ")
+search_client()    
+search_client()
+print("delete client : ")
+delete_client()

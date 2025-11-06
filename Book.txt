@@ -1,0 +1,105 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class BookTree {
+private:
+    struct Node {
+        string label;
+        int child_count;
+        Node* child[10];
+
+        Node() {
+            child_count = 0;
+            for (int i = 0; i < 10; i++)
+                child[i] = nullptr;
+        }
+    };
+
+    Node* root;
+
+    void display(Node* node, int level) {
+        if (!node) return;
+        for (int i = 0; i < level; ++i)
+            cout << "  ";
+        cout << "- " << node->label << endl;
+
+        for (int i = 0; i < node->child_count; ++i)
+            display(node->child[i], level + 1);
+    }
+
+public:
+    BookTree() { root = nullptr; }
+
+    void create_tree() {
+        int chapters, sections, subsections;
+        root = new Node;
+
+        cin.ignore();
+        cout << "Enter name of the Book: ";
+        getline(cin, root->label);
+
+        cout << "Enter number of Chapters: ";
+        cin >> chapters;
+        root->child_count = chapters;
+
+        for (int i = 0; i < chapters; ++i) {
+            root->child[i] = new Node;
+            cin.ignore();
+            cout << "\nEnter name of Chapter " << i + 1 << ": ";
+            getline(cin, root->child[i]->label);
+
+            cout << "Enter number of Sections in " << root->child[i]->label << ": ";
+            cin >> sections;
+            root->child[i]->child_count = sections;
+
+            for (int j = 0; j < sections; ++j) {
+                root->child[i]->child[j] = new Node;
+                cin.ignore();
+                cout << "  Enter name of Section " << j + 1 << ": ";
+                getline(cin, root->child[i]->child[j]->label);
+
+                cout << "  Enter number of Subsections in " << root->child[i]->child[j]->label << ": ";
+                cin >> subsections;
+                root->child[i]->child[j]->child_count = subsections;
+
+                for (int k = 0; k < subsections; ++k) {
+                    root->child[i]->child[j]->child[k] = new Node;
+                    cin.ignore();
+                    cout << "    Enter name of Subsection " << k + 1 << ": ";
+                    getline(cin, root->child[i]->child[j]->child[k]->label);
+                }
+            }
+        }
+    }
+
+    void display_tree() {
+        if (!root) {
+            cout << "Tree not created yet.\n";
+            return;
+        }
+        cout << "\nBook Hierarchy:\n";
+        display(root, 0);
+    }
+};
+
+int main() {
+    BookTree bt;
+    int choice;
+
+    while (true) {
+        cout << "\n--- Book Tree Menu ---\n";
+        cout << "1. Create Tree\n";
+        cout << "2. Display Tree\n";
+        cout << "3. Exit\n";
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        switch (choice) {
+        case 1: bt.create_tree(); break;
+        case 2: bt.display_tree(); break;
+        case 3: cout << "Exiting...\n"; return 0;
+        default: cout << "Invalid choice!\n";
+        }
+    }
+}
